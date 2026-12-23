@@ -1,0 +1,31 @@
+employee_code,employee_name,department,city,monthly_salary_inr,years_experience,joining_date,employment_status
+EMP-101,Nikhil Parmar,Operations,Ahmedabad,38500,3,2022-06-13,Active
+EMP-102,Shruti Shah,Finance,Vadodara,47200,5,2020-11-02,Active
+EMP-103,Imran Sheikh,Customer Support,Surat,29800,2,2023-08-21,Active
+EMP-104,Pooja Nair,Technology,Pune,68500,6,2019-04-08,Active
+EMP-105,Jay Mehta,Sales,Anand,35200,3,2022-02-14,Active
+EMP-106,Ritika Iyer,Human Resources,Bengaluru,51800,4,2021-07-19,Active
+EMP-107,Chirag Desai,Technology,Ahmedabad,74200,7,2018-12-03,Active
+EMP-108,Sana Qureshi,Finance,Indore,44600,4,2021-03-15,Active
+EMP-109,Akash Rao,Operations,Hyderabad,39400,3,2022-09-26,Active
+EMP-110,Neha Kulkarni,Sales,Nashik,33700,2,2023-05-11,Active
+EMP-111,Manish Patel,Technology,Ahmedabad,81500,8,2017-10-09,Active
+EMP-112,Anjali Menon,Customer Support,Kochi,31200,2,2023-01-23,Active
+EMP-113,Rahul Joshi,Operations,Rajkot,36800,4,2021-12-06,Active
+EMP-114,Farida Khan,Human Resources,Bhopal,49300,5,2020-05-18,Active
+EMP-115,Kunal Trivedi,Finance,Anand,45800,4,2021-09-27,Active
+EMP-116,Megha Kapoor,Sales,Jaipur,36100,3,2022-04-04,Active
+EMP-117,Pranav Shah,Technology,Vadodara,69500,6,2019-08-12,Active
+EMP-118,Divya Rao,Operations,Chennai,40700,4,2021-01-25,Active
+EMP-119,Siddharth Vyas,Sales,Surat,34900,2,2023-07-17,Active
+EMP-120,Reema Bose,Finance,Kolkata,52100,6,2019-02-11,Active
+EMP-121,Harsh Parmar,Technology,Ahmedabad,960000,5,2020-10-05,Active
+EMP-122,Ananya Desai,Customer Support,Anand,,3,2022-03-28,Active
+EMP-123,Vikram Nair,Operations,Pune,42100,4,2021-06-07,Active
+EMP-124,Tanvi Shah,Sales,Vadodara,35800,2,2023-10-16,Active
+EMP-125,Mohit Solanki,Technology,Rajkot,63400,5,2020-01-20,Active
+EMP-126,Pooja Nair,Technology,Pune,68500,6,2019-04-08,Active
+EMP-127,Armaan Siddiqui,Finance,Indore,46800,4,2021-11-29,Active
+EMP-128,Kritika Pillai,Human Resources,Kochi,50700,5,2020-08-03,Active
+EMP-129,Devang Mehta,Operations,Surat,37900,3,2022-12-12,Active
+EMP-130,Ira Kulkarni,Sales,Nashik,34200,2,2023-03-06,Active

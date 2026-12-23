@@ -1,0 +1,31 @@
+student_id,student_name,city,state,age,course,attendance_percent,semester_gpa,fees_paid
+STU-2401,Aarav Desai,Anand,Gujarat,19,BSc IT,91,8.4,Yes
+STU-2402,Diya Shah,Vadodara,Gujarat,20,BSc IT,86,8.9,Yes
+STU-2403,Kabir Patel,Ahmedabad,Gujarat,19,BSc IT,78,7.6,Yes
+STU-2404,Meera Iyer,Pune,Maharashtra,21,BSc IT,94,9.1,Yes
+STU-2405,Rohan Mehta,Surat,Gujarat,20,BSc IT,72,7.2,No
+STU-2406,Ananya Nair,Kochi,Kerala,19,BSc IT,89,8.7,Yes
+STU-2407,Vivaan Joshi,Rajkot,Gujarat,20,BSc IT,83,8.1,Yes
+STU-2408,Sana Khan,Indore,Madhya Pradesh,21,BSc IT,96,9.3,Yes
+STU-2409,Arjun Rao,Bengaluru,Karnataka,20,BSc IT,88,8.5,Yes
+STU-2410,Ishita Trivedi,Anand,Gujarat,19,BSc IT,67,7.0,No
+STU-2411,Neel Shah,Vadodara,Gujarat,22,BSc IT,92,8.8,Yes
+STU-2412,Priya Menon,Chennai,Tamil Nadu,20,BSc IT,85,8.2,Yes
+STU-2413,Dev Patel,Ahmedabad,Gujarat,19,BSc IT,90,8.6,Yes
+STU-2414,Kavya Kulkarni,Nashik,Maharashtra,21,BSc IT,81,7.9,Yes
+STU-2415,Reyansh Parmar,Anand,Gujarat,20,BSc IT,98,9.5,Yes
+STU-2416,Myra Kapoor,Jaipur,Rajasthan,19,BSc IT,87,8.3,Yes
+STU-2417,Aditya Shah,Surat,Gujarat,20,BSc IT,76,7.4,Yes
+STU-2418,Farah Siddiqui,Bhopal,Madhya Pradesh,21,BSc IT,93,9.0,Yes
+STU-2419,Krish Patel,Anand,Gujarat,20,BSc IT,,8.0,Yes
+STU-2420,Avni Desai,Vadodara,Gujarat,19,BSc IT,84,,Yes
+STU-2421,Manav Joshi,Rajkot,Gujarat,20,BSc IT,89,8.4,Yes
+STU-2422,Simran Kaur,Chandigarh,Punjab,21,BSc IT,82,8.1,Yes
+STU-2423,Harsh Mehta,Surat,Gujarat,20,BSc IT,91,8.7,Yes
+STU-2424,Nisha Rao,Hyderabad,Telangana,19,BSc IT,88,8.6,Yes
+STU-2425,Omkar Patil,Nagpur,Maharashtra,20,BSc IT,79,7.8,Yes
+STU-2426,Diya Shah,Vadodara,Gujarat,20,BSc IT,86,8.9,Yes
+STU-2427,Parth Vyas,Anand,Gujarat,20,BSc IT,450,8.2,Yes
+STU-2428,Anika Bose,Kolkata,West Bengal,21,BSc IT,90,8.8,Yes
+STU-2429,Veer Solanki,Ahmedabad,Gujarat,19,BSc IT, 88 ,8.3,Yes
+STU-2430,Anushka Pillai,Kochi,Kerala,20,BSc IT,86,8.5,Yes

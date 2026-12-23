@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Data Quality Detective</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark">D</span><span>Data Quality <b>Detective</b></span></a>
+  <div class="top-actions">
+    <span class="local-badge"><i></i> Private workspace</span>
+    <button class="btn btn-quiet" id="historyBtn" type="button">Analysis history</button>
+  </div>
+</header>
+
+<main class="page-shell">
+  <section class="hero">
+    <div class="eyebrow"><span class="eyebrow-line"></span> DATA QUALITY WORKSPACE</div>
+    <h1>Know your data.<br><span>Trust your decisions.</span></h1>
+    <p class="hero-copy">A practical way to inspect datasets, uncover quality issues and prepare cleaner data — with every finding explained.</p>
+    <div class="hero-meta"><span>CSV & Excel</span><span class="meta-dot">·</span><span>Clear quality checks</span><span class="meta-dot">·</span><span>Downloadable reports</span></div>
+  </section>
+
+  <section class="upload-card" id="uploadSection">
+    <div class="section-heading">
+      <div><span class="step-label">01 / GET STARTED</span><h2>Bring in a dataset</h2><p>Choose a file from your device to begin the quality review.</p></div>
+      <span class="file-limit">MAX 16 MB</span>
+    </div>
+    <form id="uploadForm">
+      <label class="drop-zone" id="dropZone" for="fileInput">
+        <span class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg></span>
+        <strong id="filePrompt">Drop your dataset here, or <em>browse files</em></strong>
+        <span class="drop-sub" id="fileSub">CSV, XLSX or XLS · Your original file is never modified</span>
+        <input id="fileInput" name="file" type="file" accept=".csv,.xlsx,.xls">
+      </label>
+      <div class="upload-footer"><span class="privacy-note"><span class="lock">◆</span> Files are processed locally by this application.</span><button class="btn btn-primary" id="analyseBtn" type="submit" disabled>Analyse dataset <span>→</span></button></div>
+    </form>
+    <div class="progress-wrap hidden" id="progressWrap"><div class="progress-track"><div class="progress-bar"></div></div><span>Reviewing your dataset…</span></div>
+    <div class="alert hidden" id="uploadError" role="alert"></div>
+  </section>
+
+  <section id="results" class="hidden">
+    <div class="results-heading"><div><span class="step-label">02 / QUALITY REVIEW</span><h2>Dataset overview</h2><p id="analysedFile">Analysis results</p></div><button class="btn btn-outline" id="newAnalysisBtn">＋ New analysis</button></div>
+    <div class="stat-grid" id="statGrid"></div>
+
+    <div class="score-layout">
+      <article class="panel score-panel">
+        <div class="panel-head"><div><span class="step-label">OVERALL ASSESSMENT</span><h3>Data quality score</h3></div><span class="info-dot" title="A rule-based score using the dimensions shown">i</span></div>
+        <div class="score-main"><div class="score-ring" id="scoreRing"><div><strong id="overallScore">—</strong><span>out of 100</span></div></div><div class="score-caption"><strong id="scoreLabel">Awaiting analysis</strong><p id="scoreDescription">Your dataset's quality summary will appear here.</p></div></div>
+        <div class="dimension-list" id="dimensionList"></div>
+        <p class="score-footnote">Weighted score: completeness 35%, uniqueness 25%, validity 20%, consistency 20%. Findings are counted by affected records; potential outliers are review flags, not automatic errors.</p>
+      </article>
+      <article class="panel column-panel">
+        <div class="panel-head"><div><span class="step-label">FIELD-BY-FIELD</span><h3>Column profile</h3></div><span class="count-chip" id="columnCount">0 fields</span></div>
+        <div class="table-scroll"><table class="data-table"><thead><tr><th>Column</th><th>Type</th><th>Missing</th><th>Unique</th></tr></thead><tbody id="columnTable"></tbody></table></div>
+      </article>
+    </div>
+
+    <article class="panel preview-panel">
+      <div class="panel-head"><div><span class="step-label">A QUICK LOOK</span><h3>Dataset preview</h3><p>Showing up to the first 8 records.</p></div><span class="count-chip">Original data</span></div>
+      <div class="table-scroll"><table class="data-table preview-table"><thead id="previewHead"></thead><tbody id="previewBody"></tbody></table></div>
+    </article>
+
+    <div class="section-title-row"><div><span class="step-label">03 / FINDINGS</span><h2>What needs attention?</h2><p>Each finding includes context and a suggested next step.</p></div><span class="issue-total" id="issueTotal">0 findings</span></div>
+    <div id="issuesList" class="issues-list"></div>
+
+    <div class="section-title-row charts-title"><div><span class="step-label">04 / EXPLORE</span><h2>Visual data checks</h2><p>Charts are generated from the dataset you uploaded.</p></div></div>
+    <div class="chart-grid">
+      <article class="panel chart-panel"><div class="panel-head"><div><h3>Missing values by column</h3><p>Fields with blank or null entries.</p></div></div><div class="chart-area"><canvas id="missingChart"></canvas></div></article>
+      <article class="panel chart-panel"><div class="panel-head"><div><h3>Record uniqueness</h3><p>Records compared after ignoring ID columns.</p></div></div><div class="chart-area doughnut-area"><canvas id="recordsChart"></canvas></div></article>
+      <article class="panel chart-panel wide-chart"><div class="panel-head"><div><h3>Numerical distribution</h3><p id="distributionSubtitle">Choose a numeric field to inspect its spread.</p></div><select id="distributionSelect" class="select-control"></select></div><div class="chart-area"><canvas id="distributionChart"></canvas></div></article>
+    </div>
+
+    <section class="panel clean-panel">
+      <div class="panel-head"><div><span class="step-label">05 / TAKE ACTION</span><h3>Prepare a cleaner copy</h3><p>Choose only the operations you want. Your uploaded original remains unchanged.</p></div><span class="safe-chip">Non-destructive</span></div>
+      <div class="clean-options">
+        <label class="check-option"><input type="checkbox" id="trimWhitespace"><span class="custom-check"></span><span><b>Trim extra spaces</b><small>Remove leading and trailing spaces in text fields.</small></span></label>
+        <label class="check-option"><input type="checkbox" id="removeDuplicates"><span class="custom-check"></span><span><b>Remove exact duplicate rows</b><small>Keep the first occurrence of each identical row.</small></span></label>
+        <div class="fill-option"><label for="fillMissing"><b>Handle missing values</b><small>Select a method, or leave unchanged.</small></label><select id="fillMissing" class="select-control"><option value="">Leave missing values</option><option value="median">Fill numeric values with median</option><option value="mode">Fill with most frequent value</option><option value="drop_rows">Remove rows with missing values</option></select></div>
+      </div>
+      <div class="clean-footer"><p id="cleanMessage">Cleaning is optional. Review the detected issues before applying changes.</p><button class="btn btn-primary" id="cleanBtn" type="button">Create cleaned copy <span>→</span></button></div>
+      <div id="cleanResult" class="clean-result hidden"></div>
+    </section>
+
+    <div class="report-row"><div><span class="step-label">KEEP A RECORD</span><h3>Take your findings with you</h3><p>Save a concise PDF summary of this analysis and its recommendations.</p></div><button class="btn btn-dark" id="reportBtn">Download PDF report <span>↓</span></button></div>
+  </section>
+  <footer><span>Data Quality Detective</span><span>Thoughtful checks. Clearer data.</span></footer>
+</main>
+
+<div class="modal-backdrop hidden" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+  <div class="modal"><div class="modal-head"><div><span class="step-label">YOUR WORKSPACE</span><h2 id="historyTitle">Analysis history</h2></div><button class="icon-button" id="closeHistory" aria-label="Close history">×</button></div><div id="historyContent" class="history-content"><p class="muted">Loading history…</p></div></div>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

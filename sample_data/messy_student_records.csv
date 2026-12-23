@@ -1,0 +1,31 @@
+Student_ID,Student_Name,City,Age,Annual_Fee_INR,Enrollment_Date,Status
+1001,Aarav Patel,Ahmedabad,19,85000.0,2025-06-12,Active
+1002,Diya Shah,Surat,20,92000.0,2025-06-15,active 
+1003,Kabir Mehta,Vadodara,21,78000.0,2025-06-18,ACTIVE
+1004,Anaya Desai,Rajkot,,88000.0,2025-06-20,Active
+1005,Ishaan Joshi,Ahmedabad,22,91000.0,2025-06-22,Inactive
+1006,Meera Trivedi,Gandhinagar,20,,2025-06-25,Active
+1007,Reyansh Patel,Surat,19,87000.0,2025-06-28,Active
+1008,Saanvi Shah,Vadodara,200,95000.0,2025-07-01,Active
+1009,Vivaan Parmar,Rajkot,21,89000.0,2025-07-03,Inactive
+1010,Aadhya Patel, Ahmedabad ,20,86000.0,2025-07-05,Active
+1011,Arjun Shah,Surat,twenty,90000.0,2025-07-08,Active
+1012,Myra Mehta,Vadodara,19,88000.0,not-a-date,Active
+1013,Advait Desai,Rajkot,22,87000.0,2025-07-12,Pending
+1014,Kiara Joshi,Ahmedabad,20,-500.0,2025-07-15,Active
+1015,Dhruv Trivedi,Gandhinagar,21,93000.0,2025-07-18,Active
+1016,Ira Parmar,Surat,,89500.0,2025-07-20,Inactive
+1017,Rudra Patel,Vadodara,19,91000.0,2025-07-22,Active
+1018,Anvi Shah,Rajkot,20,88000.0,2025-07-25, active
+1019,Atharv Mehta,Ahmedabad,21,10000000.0,2025-07-28,Active
+1020,Sara Desai,Gandhinagar,20,87000.0,2025-07-30,Inactive
+1021,Krish Joshi,Surat,19,89000.0,2025-08-02,Active
+1022,Navya Trivedi,Vadodara,21,92000.0,2025-08-05,Active
+1023,Aarav Patel,Ahmedabad,19,85000.0,2025-06-12,Active
+1024,Pari Parmar,Rajkot,20,0.0,2025-08-08,Unknown
+1025,Yuvaan Shah,Surat,23,94000.0,,Active
+1026,Mishka Mehta,Vadodara,21,91000.0,2025-08-12,
+1027,Om Desai,Ahmedabad,18,86000.0,2025-08-15,Active
+1028,Tara Joshi,Gandhinagar,20,87500.0,2025-08-18,Inactive
+1029,Neil Trivedi,Surat,19,89000.0,2025-08-20,Active
+1030,Riya Patel,Vadodara,21,90500.0,2025-08-22,Active
